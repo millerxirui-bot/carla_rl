@@ -1,0 +1,6 @@
+# CARLA 0.9.16 RL environment — client-side dependencies
+# The `carla` wheel ships cp310/cp311/cp312 builds; runs on system Python 3.12.
+carla==0.9.16
+gymnasium>=0.29
+numpy>=1.26
+opencv-python-headless>=4.9

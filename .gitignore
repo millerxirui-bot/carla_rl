@@ -1,0 +1,34 @@
+# --- Python ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# --- CARLA RL artifacts (large / generated / superseded) ---
+# Trained weights are large and OS-agnostic-recreatable; ship via GitHub
+# Releases instead of git.
+checkpoints/
+checkpoints_old_reward/
+ppo_carla*.zip
+ppo_carla_best.zip
+*.zip
+
+# Generated snapshots / sample frames / scratch files
+snapshots/
+frame_*.png
+wai
+
+# --- Logs & runtime ---
+*.log
+/tmp/
+nohup.out
+
+# --- Editor / OS ---
+.vscode/
+.idea/
+.DS_Store
+*.swp
