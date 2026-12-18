@@ -1,0 +1,135 @@
+<title>Chrysler LOI — Level-4 Candidate</title>
+<style>
+/* Layout: a formal business document, single reading column, generous measure,
+   sectioned with numbered headings. Restrained automotive-steel accent. */
+:root{
+  --bg:#fbfbfa; --fg:#1a1d23; --ink:#14171c; --muted:#5b6470;
+  --rule:#d7dadf; --panel:#f2f3f5; --accent:#1f3a5f; --accent2:#2f5d8a;
+  --good:#2e6b3e; --warn:#8a5a1a; --paper:#ffffff;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#15171c; --fg:#e7e9ee; --ink:#f3f4f7; --muted:#9aa3b2;
+  --rule:#2a2e37; --panel:#1d2027; --accent:#7fa8d6; --accent2:#9bc0e3;
+  --good:#7fc99a; --warn:#d8a866; --paper:#1a1d23; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#15171c; --fg:#e7e9ee; --ink:#f3f4f7; --muted:#9aa3b2;
+  --rule:#2a2e37; --panel:#1d2027; --accent:#7fa8d6; --accent2:#9bc0e3;
+  --good:#7fc99a; --warn:#d8a866; --paper:#1a1d23; color-scheme:dark;
+}
+body{background:var(--bg);color:var(--fg);font-family:"Source Serif 4","Iowan Old Style",Georgia,"Times New Roman",serif;
+  -webkit-font-smoothing:antialiased;font-size:17px;line-height:1.6}
+.sheet{max-width:820px;margin:0 auto;background:var(--paper);
+  padding:clamp(28px,5vw,64px) clamp(20px,5vw,72px);
+  box-shadow:0 1px 0 var(--rule),0 12px 40px rgba(0,0,0,.05)}
+.masthead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;
+  border-bottom:2px solid var(--ink);padding-bottom:14px;flex-wrap:wrap}
+.masthead .kicker{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.masthead h1{font-size:clamp(22px,4vw,30px);font-weight:700;letter-spacing:-.01em;
+  margin:.3em 0 0;line-height:1.15;color:var(--ink);text-wrap:balance}
+.meta{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;color:var(--muted);
+  text-align:right;line-height:1.7}
+.lede{font-size:18px;margin:26px 0 0;color:var(--ink);text-wrap:balance}
+.lede strong{color:var(--accent)}
+h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);
+  margin:38px 0 10px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:600}
+h2 .n{color:var(--muted);margin-right:.6em}
+p{margin:0 0 14px}
+.small{font-size:14px;color:var(--muted)}
+ul{margin:0 0 16px;padding-left:1.25em}
+li{margin:0 0 9px}
+li::marker{color:var(--accent)}
+.tier{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0 4px}
+.fact{display:grid;grid-template-columns:1fr;gap:3px;padding:13px 15px;border:1px solid var(--rule);
+  border-radius:8px;background:var(--panel)}
+.fact .k{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted)}
+.fact .v{font-size:15.5px;color:var(--ink)}
+.fact .v .tag{font-family:ui-monospace,Menlo,monospace;font-size:11px;padding:1px 7px;border-radius:99px;
+  margin-left:6px;vertical-align:1px}
+.tag.ready{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.tag.dev{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+.tag.roadmap{background:color-mix(in srgb,var(--muted) 18%,transparent);color:var(--muted)}
+.callout{border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--panel));
+  padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0;font-size:15px}
+.callout .h{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);display:block;margin-bottom:4px}
+.sign{margin-top:40px;padding-top:18px;border-top:1px solid var(--rule);
+  display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.sign .line{font-size:14px;color:var(--muted)}
+.sign .line b{display:block;color:var(--ink);font-style:italic;font-weight:400;margin-top:2px}
+.foot{max-width:820px;margin:14px auto 0;padding:0 8px;font-size:12px;color:var(--muted);
+  font-family:ui-monospace,Menlo,monospace;line-height:1.6}
+@media(max-width:480px){.sheet{padding:24px 18px}.meta{text-align:left}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+
+<div class="sheet">
+  <div class="masthead">
+    <div>
+      <div class="kicker">Letter of Intent · Technology-Transfer Partnership</div>
+      <h1>Level-4-Candidate Autonomy Stack</h1>
+    </div>
+    <div class="meta">
+      [Your Company Name]<br>
+      Technology Provider<br>
+      [Date] · [Contact]
+    </div>
+  </div>
+
+  <p class="lede">To the Corporate Development &amp; Technical Acquisition teams, <strong>Stellantis N.V.</strong> (Chrysler, Dodge, Jeep, Ram). This letter outlines a proposed technology-transfer partnership granting The Manufacturer a perpetual, royalty-free (<b>$0 up-front</b>) software license to a <strong>Level-4-<i>candidate</i> autonomous driving stack</strong>, in active development and simulation-validated, together with the roadmap to ODD-restricted, production Level 4. The objective: reverse Chrysler's market contraction and give the Dodge lineup a defensible tech-forward edge for the 2026/2027 model years, without the multi-billion-euro in-house software R&amp;D cycle.</p>
+
+  <h2><span class="n">1.</span>Objective &amp; Executive Intent</h2>
+  <p>The Technology Provider proposes to grant Stellantis a perpetual, royalty-free up-front software license for its autonomous-driving software stack — an architecture-complete, simulation-validated Level-4-<i>candidate</i> platform. This is a software foundation Stellantis would complete toward a restricted-ODD (Operational Design Domain) Level 4 deployment on its own hardware and homologation timeline. By eliminating the from-scratch software R&amp;D cycle, the partnership protects Stellantis's operational liquidity while establishing a credible product position against emerging autonomous-vehicle threats — specifically the Tesla Cybercab ecosystem.</p>
+
+  <h2><span class="n">2.</span>The Competitive Deficit &amp; the Multi-Passenger Segment</h2>
+  <p>The global auto sector is shifting toward autonomous mobility, validated by Tesla's purpose-built Cybercab. The Cybercab, however, carries a structural utility limit that leaves profitable segments unserved.</p>
+  <ul>
+    <li><b>The multi-passenger opportunity.</b> The Cybercab is restricted to a two-seat configuration. This stack is engineered to scale across Chrysler's high-capacity platforms (Pacifica minivan, D-segment crossovers) — driverless family transport, airport transit, school and corporate mobility — segments the two-seat Cybercab cannot address.</li>
+    <li><b>Performance AI for Dodge.</b> The core policy engine can be partitioned into a closed-course "Ghost Track Driver" mode for the Dodge Charger lineup — an autonomous track system capable of optimal apexes and controlled drift matrices, preserving Dodge's performance heritage.</li>
+  </ul>
+
+  <h2><span class="n">3.</span>Technical Architecture (Honest Current Status)</h2>
+  <p>This is what the stack <i>is</i> today, stated as it would survive an engineering audit. Each line is marked by maturity.</p>
+  <div class="tier">
+    <div class="fact"><div class="k">Modular Certifiable Architecture</div><div class="v">A verifiable perception → prediction → planning → control → fail-safe pipeline over a typed interface contract — the structural prerequisite for a certifiable safety case. The end-to-end RL "black box" is removed from the control path; the learned policy survives as a perception/behaviour component, not the driver. All five modules unit-tested + end-to-end smoke-verified offline. <span class="tag dev">sim-validated offline</span></div></div>
+    <div class="fact"><div class="k">Multi-Modal Perception</div><div class="v">Camera (RGB) + 64-channel LiDAR (the dominant branch) + a thermal channel, fused. <span class="tag dev">sim-validated</span></div></div>
+    <div class="fact"><div class="k">Vision Traffic-Light Reader</div><div class="v">Pre-trained COCO YOLO26x head reads traffic-light state (red / yellow / green) from pixels. <span class="tag dev">sim-validated</span></div></div>
+    <div class="fact"><div class="k">Learned Driving Policy</div><div class="v">LiDAR-dominant PPO agent, ~70M+ training steps and climbing toward a 200-million-step zero-collision milestone, dense urban traffic (Town10HD, generalised across Town05 / Town12), 5 Hz control. <span class="tag dev">in training</span></div></div>
+    <div class="fact"><div class="k">AI-Independent Fail-Safe Layer</div><div class="v">Rule-based veto supervisor — 8 rules (collision / stop-sign / red-light / speed-limit / speed-bump / yield / junction / perception-loss), AI-independent, ON in all modes. Pure-Python reference spec + golden-test suite. <span class="tag dev">candidate code</span></div></div>
+    <div class="fact"><div class="k">MISRA-C++ Port</div><div class="v">The fail-safe supervisor ported to a MISRA-shaped C++ candidate — POD structs, <code>noexcept</code> rule path, no hot-path heap, fixed-width types, explicit switch/if-else ladder. 8/8 rules ported, 18/18 golden tests pass, <code>g++ -Wall -Wextra</code> clean. <span class="tag dev">candidate delivered</span> <span class="tag roadmap" style="margin-left:4px">checker pass next</span></div></div>
+    <div class="fact"><div class="k">ASIL-D Safety Case</div><div class="v">HARA → safety goals → ASIL decomposition (R1/R2/R3/R8 = D, R4/R6/R7 = B, R5 = A) + full rule→code→test traceability matrix + SOTIF (ISO 21448) perception-trigger analysis + ODD hazard inventory. Candidate documentation; HIL, SPFM/LFM/PMHF metrics, and independent-assessor sign-off remain the partnership's homologation phase — not yet certified, and not claimed to be. <span class="tag dev">candidate doc</span> <span class="tag roadmap" style="margin-left:4px">cert next</span></div></div>
+    <div class="fact"><div class="k">Operational Design Domain (ODD)</div><div class="v">A bounded restricted-ODD scope defined for the first deployment — low-speed (≤25 km/h) campus / industrial-park loop, daylight, clear weather, mapped, geofenced, no unprotected lefts — with explicit exclusion conditions and minimal-risk-manoeuvre fallbacks. The concrete, auditable path to restricted-ODD Level 4. <span class="tag dev">candidate doc</span></div></div>
+    <div class="fact"><div class="k">AUTOSAR Adaptive Runtime</div><div class="v">Target deployment platform; the supervisor maps to an ara::exec functional component. <span class="tag roadmap">roadmap</span></div></div>
+    <div class="fact"><div class="k">Fault-Tolerant Compute (TMR)</div><div class="v">Designed for a 2-out-of-3 Triple Modular Redundancy target (e.g., triple NVIDIA Jetson AGX). Currently sim-validated on a single workstation. <span class="tag roadmap">roadmap</span></div></div>
+    <div class="fact"><div class="k">Thermal (FLIR) Channel</div><div class="v">Thermal perception path is live as a simulation-synthesized channel (semantic-segmentation → IR) today; real-FLIR-sensor-ready for zero-light / fog / glare redundancy. <span class="tag dev">sim now</span><span class="tag roadmap" style="margin-left:4px">real-sensor next</span></div></div>
+  </div>
+  <div class="callout"><span class="h">What this is, plainly</span> A complete, defensible <i>architecture</i> for a Level 4 system — perception, policy, and an AI-independent fail-safe — developed and validated in simulation, with the sensor-hardware integration and functional-safety certification explicitly scoped as the partnership's deliverable. It is not a certified, production-deployed Level 4 system today, and this letter does not claim it is.</div>
+
+  <h2><span class="n">4.</span>Commercial Model &amp; Revenue Platform</h2>
+  <ul>
+    <li><b>Zero-cost software licensing.</b> The core software stack is delivered at $0 up-front. The Manufacturer absorbs the scaled physical sensor bill of materials (LiDAR / thermal / compute) at mass-production OEM pricing.</li>
+    <li><b>Global co-branding.</b> In exchange for the software engine, The Manufacturer grants permanent, prominent, un-skippable co-branding across vehicle exteriors and digital UIs (e.g., "Powered by LiDAR Autopilot"). Every deployed vehicle is a marketing billboard for the Provider's brand.</li>
+    <li><b>Ecosystem monetization.</b> Basic Level-4 operation remains free to the consumer; advanced features, OTA performance tunings, fleet tracking, and in-cabin digital ecosystems operate on a monthly subscription, split equitably under a Joint Venture.</li>
+  </ul>
+
+  <h2><span class="n">5.</span>Demonstration Available Now</h2>
+  <p>A <b>live simulation demonstration</b> is available immediately: the full multi-modal perception feed (annotated RGB + thermal + LiDAR forward view), the vision traffic-light reader, the learned policy driving in dense urban traffic with the AI-independent fail-safe supervisor intervening at obstacles and red lights, and the modular perception→planning→control stack composing end-to-end over its typed contract. The policy is in active training toward a 200-million-step zero-collision milestone. A physical, closed-course demonstration follows MNDA execution and hardware integration.</p>
+
+  <h2><span class="n">6.</span>Conditional Disclosure &amp; Next Steps</h2>
+  <p>Due to the sensitive IP, proprietary sensor layouts, and algorithmic architecture detailed here, deep simulation metrics, source-code samples, and physical block diagrams are withheld until a formal Mutual Non-Disclosure Agreement (MNDA) is executed by both parties' counsel. Upon preliminary legal clearance, the Provider is prepared to coordinate a live simulation engineering demonstration for the Stellantis North American technical verification team, and a brief introductory teleconference with corporate development and technical acquisition.</p>
+
+  <div class="sign">
+    <div class="line">Respectfully submitted,<br><b>[Name], [Title]</b><br>[Your Company Name]</div>
+    <div class="line">Response requested:<br><b>[Contact email / phone]</b></div>
+  </div>
+</div>
+<div class="foot">
+  Drafted as an honest, audit-ready version: every technical claim above is marked by its real maturity
+  (sim-validated · in training · candidate code · candidate doc · roadmap). The modular certifiable
+  architecture, the MISRA-C++ fail-safe port, the safety-case documentation, and the ODD scope are
+  real and delivered as candidates; "production-ready, ASIL-D-certified, restricted-ODD Level 4" is not
+  claimed, because it is not yet true — it is the partnership's homologation-phase deliverable.
+  Fill the bracketed fields before sending.
+</div>

@@ -1,0 +1,21 @@
+[Unit]
+Description=CARLA LIDAR PPO supervisor (self-healing; resumes from latest checkpoint in checkpoints_lidar_dominant)
+After=docker.service network-online.target
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=simple
+User=ml
+Group=ml
+WorkingDirectory=/home/ml/workspace/carla_rl
+ExecStart=/bin/bash /home/ml/workspace/carla_rl/supervise_lidar.sh
+Restart=always
+RestartSec=15
+# supervisor + train_sb3.py need: docker CLI (ml is in docker group), the venv python, /usr bins
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/ml/workspace/carla_rl/.venv/bin
+Environment=HOME=/home/ml
+# supervisor writes PPO log to /tmp/carla_lidar.log and its own log to /tmp/carla_lidar_supervisor.log
+
+[Install]
+WantedBy=multi-user.target

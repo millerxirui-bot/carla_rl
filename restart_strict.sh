@@ -20,8 +20,8 @@ else
 fi
 : > /tmp/carla_train.log
 
-echo "=== relaunch fresh (speed_cap=6, k_fast=1.0, k_idle=1.0, k_centering=1.0, k_lane_dev=1.0, offroad=100) ==="
-PYTHONUNBUFFERED=1 nohup ./.venv/bin/python train_sb3.py --timesteps 10000000 > /tmp/carla_train.log 2>&1 &
+echo "=== relaunch fresh RUN-4 (full fix: std=-1.0/0.37, crash=80+12*speed, curriculum 0 traffic) ==="
+PYTHONUNBUFFERED=1 nohup ./.venv/bin/python train_sb3.py --timesteps 10000000 --num-vehicles 0 --num-walkers 0 > /tmp/carla_train.log 2>&1 &
 echo "train pid=$!"
 nohup ./watchdog.sh >/dev/null 2>&1 &
 echo "watchdog pid=$!"

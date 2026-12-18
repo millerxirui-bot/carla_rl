@@ -44,15 +44,28 @@ if ! "${DOCKER[@]}" image inspect "$XVFB_TAG" >/dev/null 2>&1; then
 fi
 
 # Remove any stale server container, then start fresh (detached, under xvfb-run).
+# RUN_TAG lets us swap in a image with extra maps baked in (e.g. Town12/Amarillo
+# via AdditionalAssets) WITHOUT touching the base build: set
+#   CARLA_RUN_IMAGE=carla-xvfb:0.9.16-maps ./run_server.sh
+# Defaults to the base Xvfb image (no behavior change). The build block above
+# only ever builds the BASE carla-xvfb:0.9.16; the -maps image is built once
+# separately (install_town12.sh: docker cp Town12 assets + docker commit).
+RUN_TAG="${CARLA_RUN_IMAGE:-$XVFB_TAG}"
 "${DOCKER[@]}" rm -f carla-server >/dev/null 2>&1 || true
-echo ">> starting CARLA $CARLA_TAG under Xvfb (rpc=:$RPC_PORT), detached..."
+echo ">> starting CARLA under Xvfb (image=$RUN_TAG, rpc=:$RPC_PORT), detached..."
+# OOM defenses: cap CARLA at 24 GiB (host has 31 GiB) so a UE4 RAM leak trips a
+# cgroup OOM-kill of just the container instead of eating the whole host; let
+# Docker self-heal on OOM with --restart=unless-stopped; rotate the JSON log so
+# it can't grow unbounded across weeks of recycles.
 "${DOCKER[@]}" run -d --name carla-server -u 1000:1000 \
   --privileged --gpus all --net=host --shm-size=8g --ipc=host \
+  --memory=24g --memory-swap=24g --restart=unless-stopped \
+  --log-opt max-size=50m --log-opt max-file=3 \
   -e NVIDIA_DRIVER_CAPABILITIES=all -e NVIDIA_VISIBLE_DEVICES=all \
   ${NVIDIA_ICD:+-v "$NVIDIA_ICD":/usr/share/vulkan/icd.d/nvidia_icd.json:ro} \
   ${NVIDIA_LAYERS:+-v "$NVIDIA_LAYERS":/usr/share/vulkan/implicit_layer.d/nvidia_layers.json:ro} \
-  "$XVFB_TAG" \
-  sh -c "cd /workspace && xvfb-run -a -s '-screen 0 1280x720x24' ./CarlaUE4.sh -RenderOffScreen"
+  "$RUN_TAG" \
+  sh -c "cd /workspace && xvfb-run -a -s '-screen 0 1280x720x24' ./CarlaUE4.sh -RenderOffScreen -quality=Low -benchmark -fps=20"
 
 echo ">> polling :$RPC_PORT for up to 90s (CARLA takes a while to boot)..."
 for i in $(seq 1 90); do

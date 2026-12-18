@@ -12,15 +12,29 @@ __pycache__/
 # Trained weights are large and OS-agnostic-recreatable; ship via GitHub
 # Releases instead of git.
 checkpoints/
+checkpoints_lidar_dominant/
 checkpoints_old_reward/
 ppo_carla*.zip
 ppo_carla_best.zip
+bestmodel.zip
 *.zip
 
 # Generated snapshots / sample frames / scratch files
 snapshots/
 frame_*.png
-wai
+*.png
+
+# Large generated datasets / recorded expert shards / map downloads / scratch
+expert_shards/
+expert_shards_route/
+expert_shards_smoke/
+bc_out/
+data/
+dashcam/
+addmaps_dl/
+amarillo/
+ml_sim/
+state.json
 
 # --- Logs & runtime ---
 *.log
