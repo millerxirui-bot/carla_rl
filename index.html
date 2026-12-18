@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aegis — CARLA driving demo</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; max-width: 640px;
+         margin: 40px auto; padding: 0 20px; color: #111; line-height: 1.5; }
+  h1 { font-size: 1.4em; margin-bottom: 0.2em; }
+  .sub { color: #555; margin-top: 0; }
+  .box { background: #f4f4f6; border-radius: 8px; padding: 16px 20px; margin: 24px 0; }
+  code { background: #e8e8ec; padding: 1px 5px; border-radius: 3px; font-size: 0.9em; }
+  a { color: #06c; }
+  .btn { display: inline-block; background: #06c; color: #fff; padding: 10px 18px;
+         border-radius: 6px; text-decoration: none; font-weight: 600; margin-top: 8px; }
+  .note { color: #555; font-size: 0.9em; }
+</style>
+</head>
+<body>
+  <h1>Aegis — deterministic safety supervisor</h1>
+  <p class="sub">CARLA 0.9.16 self-driving prototype · demo download</p>
+
+  <div class="box">
+    <p>Your download of <code>demo.mp4</code> should start automatically.</p>
+    <p>If it doesn't, <a href="demo.mp4" download class="btn">download demo.mp4</a> (45 s, 3 MB, H.264).</p>
+    <p class="note">The clip shows the learned driving policy operating on Town10HD with Aegis gating every control step — route-following, a red-light stop, and a junction-slow veto (R7).</p>
+  </div>
+
+  <p>Source code + safety-case docs: <a href="https://github.com/millerxirui-bot/carla_rl">github.com/millerxirui-bot/carla_rl</a></p>
+
+  <script>
+    // Auto-download on load (same-origin <a download> forces a download, not in-browser playback).
+    window.addEventListener('load', function () {
+      var a = document.createElement('a');
+      a.href = 'demo.mp4';
+      a.download = 'demo.mp4';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+  </script>
+</body>
+</html>
