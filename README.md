@@ -12,6 +12,8 @@ while the policy keeps maturing.
 
 ## Aegis — the safety supervisor
 
+**AEGIS** — **A**utonomous **E**xecution **G**uard & **I**nterlock **S**upervisor.
+
 Aegis (`safety_supervisor.py`) is a hard veto layer that runs every control
 step between the policy's proposed action and the vehicle's actuators. The
 policy proposes `(steer, throttle, brake)`; Aegis inspects it against a fixed
