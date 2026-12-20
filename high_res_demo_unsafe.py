@@ -16,7 +16,7 @@ W, H = 1280, 640
 
 base = CarlaRLEnv(
     map_name="Town10HD",
-    num_vehicles=0, num_walkers=0, num_obstacles=0,  # 0 traffic for the clean showcase
+    num_vehicles=8, num_walkers=4, num_obstacles=4,  # traffic -> shows crashes without safety
     frame_skip=1, obs_width=160, obs_height=80,
     use_route=True,
     safety_supervisor=False,        # NO AEGIS — the contrast video

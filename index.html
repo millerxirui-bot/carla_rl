@@ -5,32 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aegis — CARLA driving demo</title>
 <style>
-  body { font-family: -apple-system, system-ui, sans-serif; max-width: 640px;
+  body { font-family: -apple-system, system-ui, sans-serif; max-width: 700px;
          margin: 40px auto; padding: 0 20px; color: #111; line-height: 1.5; }
   h1 { font-size: 1.4em; margin-bottom: 0.2em; }
   .sub { color: #555; margin-top: 0; }
-  .box { background: #f4f4f6; border-radius: 8px; padding: 16px 20px; margin: 24px 0; }
+  .vid { background: #f4f4f6; border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+  .vid.safe { border-left: 4px solid #2a8; }
+  .vid.unsafe { border-left: 4px solid #c33; }
+  .tag { font-size: 0.75em; font-weight: 700; padding: 2px 8px; border-radius: 10px;
+         color: #fff; vertical-align: middle; }
+  .tag.safe { background: #2a8; }
+  .tag.unsafe { background: #c33; }
   code { background: #e8e8ec; padding: 1px 5px; border-radius: 3px; font-size: 0.9em; }
   a { color: #06c; }
-  .btn { display: inline-block; background: #06c; color: #fff; padding: 10px 18px;
-         border-radius: 6px; text-decoration: none; font-weight: 600; margin-top: 8px; }
-  .note { color: #555; font-size: 0.9em; }
-  .vids { margin: 12px 0; }
-  .vids a { display: block; padding: 6px 0; }
+  .btn { display: inline-block; background: #06c; color: #fff; padding: 8px 16px;
+         border-radius: 6px; text-decoration: none; font-weight: 600; }
+  .note { color: #555; font-size: 0.88em; margin-top: 6px; }
+  .meta { color: #777; font-size: 0.85em; }
 </style>
 </head>
 <body>
   <h1>Aegis — deterministic safety supervisor</h1>
-  <p class="sub">CARLA 0.9.16 self-driving prototype · driving demos</p>
+  <p class="sub">CARLA 0.9.16 self-driving prototype · 1280×640 demos</p>
 
-  <div class="box">
-    <p>Your download of <code>demo.mp4</code> should start automatically.</p>
-    <p>If it doesn't, <a href="demo.mp4" download class="btn">download demo.mp4</a>.</p>
-    <p class="note">Each clip is 180 s, crash-free: the policy driving on Town10HD with traffic, Aegis gating every control step (route-follow, red-light stops, junction-slow + junction-yield).</p>
-    <p class="vids"><strong>Additional clean demos:</strong>
-      <a href="demo_b.mp4" download>download demo_b.mp4</a>
-      <a href="demo_c.mp4" download>download demo_c.mp4</a>
-    </p>
+  <div class="vid safe">
+    <p><span class="tag safe">WITH AEGIS</span> &nbsp; Clean drive — the policy + Aegis gating every action.</p>
+    <p><a href="demo.mp4" download class="btn">download demo.mp4</a></p>
+    <p class="meta">1280×640 · ~53 s · 0 crashes · Aegis ON (red-light stops, junction-slow, junction-yield).</p>
+    <p class="note">Starts downloading automatically on page load.</p>
+  </div>
+
+  <div class="vid unsafe">
+    <p><span class="tag unsafe">WITHOUT AEGIS</span> &nbsp; Same policy, safety removed — crashes.</p>
+    <p><a href="demo_hd_unsafe.mp4" download class="btn">download demo_hd_unsafe.mp4</a></p>
+    <p class="meta">1280×640 · ~58 s · Aegis + all shields OFF · the policy collides without the safety net.</p>
+  </div>
+
+  <div class="vid safe">
+    <p><span class="tag safe">WITH AEGIS</span> &nbsp; Additional clean traffic drives (640×320, 180 s each).</p>
+    <p><a href="demo_b.mp4" download>demo_b.mp4</a> &nbsp; <a href="demo_c.mp4" download>demo_c.mp4</a></p>
   </div>
 
   <p>Source code + safety-case docs: <a href="https://github.com/millerxirui-bot/carla_rl">github.com/millerxirui-bot/carla_rl</a></p>
