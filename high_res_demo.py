@@ -98,8 +98,9 @@ try:
         try:
             hd = base._sensors.drain("hd_cam")
             if hd is not None:
-                arr = np.frombuffer(hd.raw_data, dtype=np.uint8).reshape((hd.height, hd.width, 4))
-                vw.write(arr[:, :, [2, 1, 0]])
+                # BGRA -> BGR (cv2 expects BGR; was [2,1,0]=RGB which swapped red/blue)
+                arr = np.frombuffer(hd.raw_data, dtype=np.uint8).reshape((hd.height, hd.width, 4))[:, :, :3]
+                vw.write(arr)
         except Exception:
             pass
         if term or trunc:
