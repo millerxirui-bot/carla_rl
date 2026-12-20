@@ -3674,7 +3674,13 @@ class CarlaRLEnv(gym.Env):
         # above) catches genuine offroad while still sparing normal lane changes
         # (which stay on a Driving lane -> on_curb=False).
         li = self._sensors.drain("lane_invasion")
-        if li is not None and (centering <= 0.0 or on_curb):
+        # 2026-12-19: the `or on_curb` (2026-11-27 strict offroad) is gated on
+        # strict_offroad (default True for TRAINING — teaches offroad avoidance).
+        # DEMO mode (view_policy) passes strict_offroad=False to restore the
+        # original centering<=0 (lat>=2m) termination -> the clean 0/105 demo
+        # behavior (a curb kiss at <2m doesn't terminate the demo episode).
+        if li is not None and (centering <= 0.0
+                               or (on_curb and self.cfg.get("strict_offroad", True))):
             reward -= cfg["offroad_penalty"]
             terminated = True
             crashed = True

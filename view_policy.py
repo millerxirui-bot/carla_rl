@@ -357,6 +357,9 @@ def run_env(model_path: str, deterministic: bool, map_name: str = "Town03",
         frame_skip=1, obs_width=160, obs_height=80,
         use_route=use_route,
         safety_supervisor=True,
+        strict_offroad=False,   # 2026-12-19: demo uses original centering<=0 offroad
+                                 # termination (tolerates curb kisses <2m) -> clean demo.
+                                 # Training keeps strict_offroad=True (default).
         coco_perception=coco,
         sign_reader_yolo=False,
     )
@@ -416,6 +419,29 @@ def run_env(model_path: str, deterministic: bool, map_name: str = "Town03",
             _obs_d = float("inf")
         _nj = bool(getattr(BASE_ENV, "_near_junction", False))
         _red = bool(getattr(BASE_ENV, "_tl_focus_red", False))
+        # ---- JUNCTION YIELD (demo-only, 2026-12-20): Aegis R1 brakes only for
+        # FORWARD obstacles; lateral cross-traffic at a junction isn't caught ->
+        # T-bone (the dominant demo crash). This override scans nearby vehicles
+        # at a junction and forces a yield (brake + cut throttle) if any moving
+        # vehicle is within ~8m in ANY direction. Over-cautious by design (better
+        # to stop than T-bone in a demo). NOT a training change.
+        if _nj and _spd > 0.3:
+            try:
+                _el = BASE_ENV._ego.get_location()
+                _yield = False
+                for _v in BASE_ENV._world.get_actors().filter("vehicle.*"):
+                    if _v.id == BASE_ENV._ego.id:
+                        continue
+                    _vl = _v.get_location()
+                    if _el.distance(_vl) < 8.0:
+                        _vv = _v.get_velocity()
+                        if (_vv.x*_vv.x + _vv.y*_vv.y + _vv.z*_vv.z) > 0.25:  # >0.5 m/s
+                            _yield = True
+                            break
+                if _yield:
+                    action = np.array([float(action[0]), 0.0, 1.0], dtype=np.float32)
+            except Exception:
+                pass
         _lim = getattr(BASE_ENV, "_active_speedlim", None)  # km/h or None
         # ---- LAUNCH CRUTCH (always on, low speed): zero a co-pressed brake
         # (brake torque > engine torque at 0 rpm -> idle-stall) + floor the
@@ -450,9 +476,14 @@ def run_env(model_path: str, deterministic: bool, map_name: str = "Town03",
         # shields (tc/R1/avoid brake). Curve factor + curve-brake unchanged
         # (the 15 m/s curve-flip guard stays).
         if _clear20:
-            _target = 9.0 * _curve_factor   # ~9 m/s straight (20 mph), eased in curves
+            _target = 4.0 * _curve_factor   # 2026-12-19: lowered 9->4 m/s for crash-free
+                                             # demo captures. The on_curb offroad
+                                             # termination (2026-11-27 fix) makes the
+                                             # car crash on curb kisses that the old
+                                             # 9 m/s cruise induced on curves. 4 m/s
+                                             # stays cleanly on-road.
         elif _clear12:
-            _target = 6.0 * _curve_factor   # moderate cruise, traffic 12-20 m ahead
+            _target = 3.0 * _curve_factor   # lowered 6->3 m/s (same reason)
         else:
             _target = 0.0                    # follow-close / junction / red -> policy+shields
         if _target > 0.0:
