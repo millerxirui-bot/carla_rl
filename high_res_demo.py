@@ -30,9 +30,10 @@ base._sensors.add_rgb_camera(base._world, base._ego, W, H, 90.0, name="hd_cam")
 fourcc = cv2.VideoWriter_fourcc(*"mp4v")
 vw = cv2.VideoWriter(OUT, fourcc, 15, (W, H))
 
-t_end = time.time() + 70  # ~60s clip (for a narrated 2-min demo)
+t_end = None  # started when the car first moves (skip the initial red-light wait)
+_capturing = False
 try:
-    while time.time() < t_end:
+    while t_end is None or time.time() < t_end:
         action, _ = model.predict(obs, deterministic=True)
         _spd = 0.0
         try:
@@ -40,6 +41,12 @@ try:
             _spd = (_v.x*_v.x + _v.y*_v.y + _v.z*_v.z) ** 0.5
         except Exception:
             pass
+        # start capturing only once the car is actually moving (skip the initial
+        # red-light / spawn wait so the video is driving, not sitting)
+        if not _capturing and _spd > 1.0:
+            _capturing = True
+            t_end = time.time() + 70
+            print("== car moving — capturing 70s")
         _nj = bool(getattr(base, "_near_junction", False))
         _red = bool(getattr(base, "_tl_focus_red", False))
         try:
@@ -93,16 +100,15 @@ try:
             obs, reward, term, trunc, info = env.step(action)
         except Exception:
             break
-        # capture the high-res frame (try/except: hd_cam queue may not exist
-        # right after a reset until re-added below)
-        try:
-            hd = base._sensors.drain("hd_cam")
-            if hd is not None:
-                # BGRA -> BGR (cv2 expects BGR; was [2,1,0]=RGB which swapped red/blue)
-                arr = np.frombuffer(hd.raw_data, dtype=np.uint8).reshape((hd.height, hd.width, 4))[:, :, :3]
-                vw.write(arr)
-        except Exception:
-            pass
+        # capture the high-res frame only once driving started
+        if _capturing:
+            try:
+                hd = base._sensors.drain("hd_cam")
+                if hd is not None:
+                    arr = np.frombuffer(hd.raw_data, dtype=np.uint8).reshape((hd.height, hd.width, 4))[:, :, :3]
+                    vw.write(arr)
+            except Exception:
+                pass
         if term or trunc:
             obs, _ = env.reset()
             # re-add the hd camera after reset (env recreates _sensors without it)
